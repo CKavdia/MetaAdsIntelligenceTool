@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces & ink (reference palette, dark = default) */
+  --color-page: #0d0d0d;
+  --color-surface: #1a1a19;
+  --color-surface2: #232322;
+  --color-ink: #f0efec;
+  --color-ink2: #c3c2b7;
+  --color-muted: #898781;
+  --color-line: #2c2c2a;
+  --color-line2: #383835;
+
+  /* Categorical series (dark column) */
+  --color-s1: #3987e5;
+  --color-s2: #d95926;
+  --color-s3: #199e70;
+  --color-s4: #c98500;
+  --color-s5: #d55181;
+  --color-s6: #008300;
+  --color-s7: #9085e9;
+  --color-s8: #e66767;
+
+  /* Sequential blue ramp (ordinal steps for funnel) */
+  --color-seq250: #86b6ef;
+  --color-seq350: #5598e7;
+  --color-seq450: #2a78d6;
+  --color-seq550: #1c5cab;
+  --color-seq650: #104281;
+
+  /* Status (fixed) */
+  --color-good: #0ca30c;
+  --color-warn: #fab219;
+  --color-serious: #ec835a;
+  --color-crit: #d03b3b;
+
+  --color-accent: #3987e5;
+
+  /* Semantic accents (dark values) */
+  --color-live: #199e70;
+  --color-liveink: #7ed4ab;
+  --color-warntext: #e2b93b;
+}
+
+/* Day mode — token override only; utilities keep referencing the same vars,
+   so every Tailwind class (incl. /opacity mix) flips without touching markup. */
+:root[data-theme="light"] {
+  --color-page: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-surface2: #f0eee8;
+  --color-ink: #211f1a;
+  --color-ink2: #514f46;
+  --color-muted: #807d72;
+  --color-line: #e4e2db;
+  --color-line2: #d8d6cc;
+
+  --color-s1: #1e6fd6;
+  --color-s2: #c2500f;
+  --color-s3: #0e8a62;
+  --color-s4: #a06c00;
+  --color-s5: #b23a6d;
+  --color-s6: #1f7a1f;
+  --color-s7: #5f54c8;
+  --color-s8: #c43b3b;
+
+  --color-seq250: #bcd8f2;
+  --color-seq350: #8fbbea;
+  --color-seq450: #5490d8;
+  --color-seq550: #2e6ab2;
+  --color-seq650: #1a4a80;
+
+  --color-good: #178417;
+  --color-warn: #a87400;
+  --color-serious: #c05f2f;
+  --color-crit: #b32b2b;
+
+  --color-accent: #1e6fd6;
+  --color-live: #0e7a52;
+  --color-liveink: #0e7a52;
+  --color-warntext: #9a6d00;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
