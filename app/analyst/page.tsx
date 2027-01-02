@@ -1,15 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { SendHorizonal, MessageSquareText, Table2 } from "lucide-react";
+import { SendHorizonal, MessageSquareText, Table2, Sparkles } from "lucide-react";
+import type { AnalystReply } from "@/lib/analyst";
 
-interface Reply {
-  answer: string;
-  bullets: string[];
-  table?: { headers: string[]; rows: string[][] };
-  intent?: string;
-  error?: string;
-}
+type Reply = AnalystReply & { source?: "llm" | "rules"; error?: string };
 
 interface Turn { who: "you" | "analyst"; text: string; reply?: Reply }
 
@@ -54,8 +49,8 @@ export default function AnalystPage() {
       <div className="mb-4">
         <h1 className="text-xl font-semibold tracking-tight">AI Analyst</h1>
         <p className="text-sm text-muted mt-1">
-          Answers come from the deterministic analytics layer — every number is computed from data, not generated.
-          Phase 3 swaps this router for a tool-calling LLM over the same tools.
+          The AI analyst plans which analytics tools to call, then answers from computed data —
+          every number is verified, never generated. Falls back to the rule analyst if the AI call fails.
         </p>
       </div>
 
@@ -86,6 +81,10 @@ export default function AnalystPage() {
             </div>
           ) : (
             <div key={i} className="max-w-[85%]">
+              <div className="flex items-center gap-1.5 mb-1 text-[10px] uppercase tracking-wide text-muted">
+                <Sparkles size={11} />
+                {t.reply?.source === "rules" ? "rule analyst" : "AI · tool-grounded"}
+              </div>
               <div className="rounded-xl rounded-bl-sm bg-surface border border-line px-4 py-3 text-sm leading-relaxed whitespace-pre-line">
                 {t.reply?.error ? <span className="text-crit">{t.reply.error}</span> : t.text}
               </div>
@@ -126,7 +125,7 @@ export default function AnalystPage() {
             </div>
           )
         )}
-        {busy && <div className="text-xs text-muted">Computing from data…</div>}
+        {busy && <div className="text-xs text-muted">Thinking — planning analytics calls…</div>}
       </div>
 
       <form
