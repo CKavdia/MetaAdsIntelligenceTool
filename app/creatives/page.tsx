@@ -1,4 +1,4 @@
-﻿import { PageHeader, Card, Section, Th, Td, RangePresets } from "@/components/ui";
+import { PageHeader, Card, Section, Th, Td, RangePresets } from "@/components/ui";
 import { getRange } from "@/lib/range";
 import { adRows, metricsFor, rate } from "@/lib/analytics/aggregate";
 import { dataset } from "@/lib/data";
@@ -44,7 +44,7 @@ export default async function Creatives({ searchParams }: { searchParams: Promis
       {/* Dimension summaries */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-6">
         <Card>
-          <Section title="By format" hint="spend Â· ROAS Â· CTR">
+          <Section title="By format" hint="spend · ROAS · CTR">
             <div className="flex flex-col gap-3">
               {[...byFormat.entries()].sort((a, b) => b[1].spend - a[1].spend).map(([fmt, g]) => (
                 <div key={fmt} className="flex items-center gap-3">
@@ -89,7 +89,7 @@ export default async function Creatives({ searchParams }: { searchParams: Promis
 
       {/* Ad table */}
       <Card>
-        <Section title="All creatives" hint={`${ads.length} ads with spend Â· account CTR ${pctStr(acctCtr * 100, 2)}% Â· CVR ${pctStr(acctCvr * 100, 1)}%`}>
+        <Section title="All creatives" hint={`${ads.length} ads with spend · account CTR ${pctStr(acctCtr * 100, 2)}% · CVR ${pctStr(acctCvr * 100, 1)}%`}>
           <table className="w-full">
             <thead>
               <tr>
@@ -122,7 +122,7 @@ export default async function Creatives({ searchParams }: { searchParams: Promis
                         <div className="min-w-0">
                           <div className="truncate">{a.name}</div>
                           <div className="text-[11px] text-muted">
-                            {meta?.format} Â· {meta?.hook.replace("-", " ")}{fatigue && " Â· low CTR"}{postClick && " Â· post-click leak"}
+                            {meta?.format} · {meta?.hook.replace("-", " ")}{fatigue && " · low CTR"}{postClick && " · post-click leak"}
                           </div>
                         </div>
                       </div>
@@ -132,8 +132,8 @@ export default async function Creatives({ searchParams }: { searchParams: Promis
                     <Td right className={fatigue ? "text-serious" : ""}>{pctStr(a.ctr * 100, 2)}</Td>
                     <Td right className={postClick ? "text-serious" : ""}>{pctStr(a.cvr * 100, 1)}</Td>
                     <Td right>{numCompact(a.metrics.purchases)}</Td>
-                    <Td right>{a.metrics.purchases ? inr(a.cpa) : "â€”"}</Td>
-                    <Td right className={a.roas >= 2.5 ? "text-good" : a.roas >= 1.5 ? "text-warn" : "text-crit"}>{a.roas ? x2(a.roas) : "â€”"}</Td>
+                    <Td right>{a.metrics.purchases ? inr(a.cpa) : "—"}</Td>
+                    <Td right className={a.roas >= 2.5 ? "text-good" : a.roas >= 1.5 ? "text-warn" : "text-crit"}>{a.roas ? x2(a.roas) : "—"}</Td>
                   </tr>
                 );
               })}

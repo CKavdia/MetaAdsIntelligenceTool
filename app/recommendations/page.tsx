@@ -28,7 +28,9 @@ export default async function Recommendations({ searchParams }: { searchParams: 
         <Card>
           <Section title="Decision log" hint="actions taken and measured outcomes">
             <div className="flex flex-col gap-3">
-              {DECISIONS.map((d, i) => (
+              {DECISIONS.length === 0 ? (
+                <p className="text-sm text-muted">No decisions recorded yet — approve or dismiss a recommendation and it will be logged here.</p>
+              ) : DECISIONS.map((d, i) => (
                 <div key={i} className="border-t border-line first:border-0 pt-3 first:pt-0">
                   <div className="flex justify-between gap-3 text-xs text-muted mb-1">
                     <span className="tabular">{fmtDate(d.date)}</span>
@@ -52,6 +54,9 @@ export default async function Recommendations({ searchParams }: { searchParams: 
         <Card>
           <Section title="What the system has learned" hint="from past decisions and experiments">
             <ul className="flex flex-col gap-2.5">
+              {LEARNED.length === 0 && (
+                <li className="text-sm text-muted">Nothing learned yet — patterns appear once past decisions have measured outcomes.</li>
+              )}
               {LEARNED.map((l, i) => (
                 <li key={i} className="text-sm text-ink2 leading-relaxed flex gap-2">
                   <span className="text-muted">·</span>{l}
