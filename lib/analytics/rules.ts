@@ -29,7 +29,7 @@ let memo: { key: string; findings: Finding[] } | null = null;
 
 export function runRules(w: Window): Finding[] {
   const ds = dataset();
-  const memoKey = `${ds.source}:${ds.fetchedAt ?? "demo"}:${w.from}:${w.to}`;
+  const memoKey = `${ds.source}:${ds.fetchedAt ?? "none"}:${w.from}:${w.to}`;
   if (memo && memo.key === memoKey) return memo.findings;
 
   const out: Finding[] = [];
@@ -235,8 +235,8 @@ export function runRules(w: Window): Finding[] {
       confidence: "high", verified: true, entityType: "account",
     }, "R8", "gap"));
   } else {
-    // Live-safe gap check: Meta purchases vs Shopify orders ratio (demo data sits
-    // at ~0.87 by construction; only wide deviations outside 0.7-1.4 get flagged).
+    // Live-safe gap check: Meta purchases vs Shopify orders ratio (only wide
+    // deviations outside 0.7-1.4 get flagged).
     const ratio = os.total > 0 ? acct.purchases / os.total : 1;
     if (os.total >= 50 && (ratio > 1.4 || ratio < 0.7)) {
       out.push(finding({

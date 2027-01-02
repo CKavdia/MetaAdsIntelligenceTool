@@ -1,6 +1,6 @@
-﻿// Meta insights demographic breakdowns (age, gender, placement), fetched on
-// demand for the selected range â€” these are not part of the 90-day daily pull,
-// because breakdowns multiply row volume ~14Ã— and most ranges never view them.
+// Meta insights demographic breakdowns (age, gender, placement), fetched on
+// demand for the selected range — these are not part of the 90-day daily pull,
+// because breakdowns multiply row volume ~14× and most ranges never view them.
 // Cached 15 min per (window, breakdown).
 import { liveConfig } from "@/lib/live/config";
 

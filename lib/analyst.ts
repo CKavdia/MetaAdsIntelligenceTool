@@ -1,5 +1,5 @@
-﻿// Deterministic conversational analyst (Phase 0). Routes questions to the same
-// analytics tools the LLM layer will use in Phase 3 â€” answers are always
+// Deterministic conversational analyst (Phase 0). Routes questions to the same
+// analytics tools the LLM layer will use in Phase 3 — answers are always
 // computed from data, never free-handed.
 import { lastWindow, priorWindow, kpis, campaignRows, adRows, funnelFor, productProfit, cityStats, pct, orderStats } from "@/lib/analytics/aggregate";
 import { runRules } from "@/lib/analytics/rules";
@@ -14,7 +14,7 @@ export interface AnalystReply {
 }
 
 const n = (x: number) => x.toLocaleString("en-IN", { maximumFractionDigits: 0 });
-const inr = (x: number) => "â‚¹" + n(Math.round(x));
+const inr = (x: number) => "₹" + n(Math.round(x));
 const r2 = (x: number) => x.toFixed(2);
 const r1 = (x: number) => x.toFixed(1);
 
@@ -62,13 +62,13 @@ function performanceSummary(): AnalystReply {
   const cur = kpis(w), pv = kpis(p);
   return {
     intent: "performance_summary",
-    answer: `Last 30 days (${fmtDate(w.from)} â€“ ${fmtDate(w.to)}) vs the prior 30:`,
+    answer: `Last 30 days (${fmtDate(w.from)} – ${fmtDate(w.to)}) vs the prior 30:`,
     bullets: [
-      `Spend ${inr(cur.metrics.spend)} (${sign(pct(cur.metrics.spend, pv.metrics.spend))}) Â· Revenue ${inr(cur.metrics.revenue)} (${sign(pct(cur.metrics.revenue, pv.metrics.revenue))})`,
-      `ROAS ${r2(cur.roas)}Ã— vs ${r2(pv.roas)}Ã— prior Â· CPA ${inr(cur.cpa)} vs ${inr(pv.cpa)}`,
-      `Meta purchases ${n(cur.metrics.purchases)} Â· Shopify orders ${n(cur.os.total)} Â· Delivered ${n(cur.os.delivered)}`,
-      `Delivered revenue ${inr(cur.os.deliveredRevenue)} Â· Net contribution after all costs ${inr(cur.netContribution)}`,
-      `RTO ${r1(cur.os.rtoRate * 100)}% Â· Returns ${r1(cur.os.returnRate * 100)}%`,
+      `Spend ${inr(cur.metrics.spend)} (${sign(pct(cur.metrics.spend, pv.metrics.spend))}) · Revenue ${inr(cur.metrics.revenue)} (${sign(pct(cur.metrics.revenue, pv.metrics.revenue))})`,
+      `ROAS ${r2(cur.roas)}× vs ${r2(pv.roas)}× prior · CPA ${inr(cur.cpa)} vs ${inr(pv.cpa)}`,
+      `Meta purchases ${n(cur.metrics.purchases)} · Shopify orders ${n(cur.os.total)} · Delivered ${n(cur.os.delivered)}`,
+      `Delivered revenue ${inr(cur.os.deliveredRevenue)} · Net contribution after all costs ${inr(cur.netContribution)}`,
+      `RTO ${r1(cur.os.rtoRate * 100)}% · Returns ${r1(cur.os.returnRate * 100)}%`,
     ],
   };
 }
@@ -87,15 +87,15 @@ function whyDeterioration(): AnalystReply {
   const gaps = runRules(w).filter((f) => f.module === "tracking");
   return {
     intent: "why_deterioration",
-    answer: `Last 7 days ROAS ${r2(cur.roas)}Ã— vs ${r2(pv.roas)}Ã— the week before. Biggest movers:`,
+    answer: `Last 7 days ROAS ${r2(cur.roas)}× vs ${r2(pv.roas)}× the week before. Biggest movers:`,
     bullets: [
-      ...movers.slice(0, 3).map((m) => `${m.name}: ROAS ${r2(m.prevRoas)}Ã— â†’ ${r2(m.roas)}Ã— (spend ${sign(m.dSpend)})`),
-      ...(gaps.length ? [`âš  Tracking: ${gaps[0].title} â€” part of any apparent drop is measurement, not demand.`] : []),
-      `Account CTR ${r2(cur.ctr * 100)}% vs ${r2(pv.ctr * 100)}% prior â€” ${cur.ctr < pv.ctr ? "click-through is softening (creative/audience)" : "click-through holding"}.`,
+      ...movers.slice(0, 3).map((m) => `${m.name}: ROAS ${r2(m.prevRoas)}× → ${r2(m.roas)}× (spend ${sign(m.dSpend)})`),
+      ...(gaps.length ? [`⚠ Tracking: ${gaps[0].title} — part of any apparent drop is measurement, not demand.`] : []),
+      `Account CTR ${r2(cur.ctr * 100)}% vs ${r2(pv.ctr * 100)}% prior — ${cur.ctr < pv.ctr ? "click-through is softening (creative/audience)" : "click-through holding"}.`,
     ],
     table: {
       headers: ["Campaign", "ROAS now", "ROAS prior"],
-      rows: movers.map((m) => [m.name, r2(m.roas) + "Ã—", r2(m.prevRoas) + "Ã—"]),
+      rows: movers.map((m) => [m.name, r2(m.roas) + "×", r2(m.prevRoas) + "×"]),
     },
   };
 }
@@ -109,7 +109,7 @@ function topCreatives(): AnalystReply {
     bullets: [],
     table: {
       headers: ["Creative", "Spend", "Purchases", "Revenue", "ROAS", "CTR"],
-      rows: top.map((a) => [a.name, inr(a.metrics.spend), n(a.metrics.purchases), inr(a.metrics.revenue), r2(a.roas) + "Ã—", r2(a.ctr * 100) + "%"]),
+      rows: top.map((a) => [a.name, inr(a.metrics.spend), n(a.metrics.purchases), inr(a.metrics.revenue), r2(a.roas) + "×", r2(a.ctr * 100) + "%"]),
     },
   };
 }
@@ -120,7 +120,7 @@ function scaleAdvice(): AnalystReply {
   return {
     intent: "scale",
     answer: "Budget moves supported by the current window:",
-    bullets: findings.map((f) => `${f.title} â€” ${f.recommendation}`),
+    bullets: findings.map((f) => `${f.title} — ${f.recommendation}`),
   };
 }
 
@@ -148,7 +148,7 @@ function rtoAnswer(): AnalystReply {
     bullets: [
       `Of ${n(os.total)} orders: ${n(os.delivered)} delivered, ${os.rto} RTO, ${os.returned} returned, ${os.cancelled} cancelled.`,
       `Worst RTO geographies: ${cities.map((c) => `${c.city} ${r1(c.rtoRate * 100)}%`).join(", ")}.`,
-      `Delivered revenue ${inr(os.deliveredRevenue)} vs gross ${inr(os.grossRevenue)} â€” the gap is what Meta ROAS never sees.`,
+      `Delivered revenue ${inr(os.deliveredRevenue)} vs gross ${inr(os.grossRevenue)} — the gap is what Meta ROAS never sees.`,
     ],
   };
 }
@@ -159,8 +159,8 @@ function funnelAnswer(): AnalystReply {
     intent: "funnel",
     answer: "Funnel, last 30 days (Meta-attributed):",
     bullets: [
-      `Click â†’ LP view ${r1(f.lpvRate * 100)}% Â· LP â†’ ATC ${r1(f.atcRate * 100)}% Â· ATC â†’ Checkout ${r1(f.icRate * 100)}% Â· Checkout â†’ Purchase ${r1(f.purchaseRate * 100)}%`,
-      `Weakest stage vs benchmark drives the recommendation engine's funnel finding â€” see the Funnel page.`,
+      `Click → LP view ${r1(f.lpvRate * 100)}% · LP → ATC ${r1(f.atcRate * 100)}% · ATC → Checkout ${r1(f.icRate * 100)}% · Checkout → Purchase ${r1(f.purchaseRate * 100)}%`,
+      `Weakest stage vs benchmark drives the recommendation engine's funnel finding — see the Funnel page.`,
     ],
   };
 }
@@ -197,8 +197,8 @@ function compareWeeks(): AnalystReply {
     answer: "This week vs last week:",
     bullets: [
       `Spend ${inr(a.metrics.spend)} vs ${inr(b.metrics.spend)} (${sign(pct(a.metrics.spend, b.metrics.spend))})`,
-      `ROAS ${r2(a.roas)}Ã— vs ${r2(b.roas)}Ã— Â· CPA ${inr(a.cpa)} vs ${inr(b.cpa)}`,
-      `Orders ${n(a.os.total)} vs ${n(b.os.total)} Â· Delivered revenue ${inr(a.os.deliveredRevenue)} vs ${inr(b.os.deliveredRevenue)}`,
+      `ROAS ${r2(a.roas)}× vs ${r2(b.roas)}× · CPA ${inr(a.cpa)} vs ${inr(b.cpa)}`,
+      `Orders ${n(a.os.total)} vs ${n(b.os.total)} · Delivered revenue ${inr(a.os.deliveredRevenue)} vs ${inr(b.os.deliveredRevenue)}`,
     ],
   };
 }
@@ -206,7 +206,7 @@ function compareWeeks(): AnalystReply {
 function fallback(): AnalystReply {
   return {
     intent: "fallback",
-    answer: "I answer from structured analytics over the connected data (demo dataset for now). Try:",
+    answer: "I answer from structured analytics over the connected data. Try:",
     bullets: [
       "Analyse my Meta Ads performance over the last 30 days",
       "Why has ROAS dropped this week?",

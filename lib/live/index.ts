@@ -1,7 +1,7 @@
 // Live-fetch orchestrator: Meta + Shopify -> reconcile -> set as active dataset.
 // Falls back to the current dataset with a visible warning when an API fails.
 import type { Dataset, Product } from "@/lib/types";
-import { dataset, setDataset, makeDemoDataset } from "@/lib/data";
+import { dataset, setDataset, emptyDataset } from "@/lib/data";
 import { liveConfig, hasLiveCredentials } from "@/lib/live/config";
 import { fetchMetaLive } from "@/lib/live/meta";
 import { fetchProducts, fetchOrders, setCampaignIndex } from "@/lib/live/shopify";
@@ -52,18 +52,16 @@ async function doFetch(): Promise<Dataset> {
     setDataset(ds);
     return ds;
   } catch (e) {
-    // Never fall back to demo data when a live dataset exists — serving demo
-    // numbers under a live session is a trust hazard (verifier finding N1/N2:
-    // rate-limit during normal browsing once swapped demo numbers in). Keep
-    // the last good dataset and surface the failure as a staleness warning.
+    // Never fabricate data when a live dataset doesn't exist yet — an empty
+    // state with the reason beats fake numbers (demo-data trust hazard,
+    // verifier findings N1/N2).
     const msg = e instanceof Error ? e.message : String(e);
     const cur = dataset();
-    if (cur.source.startsWith("live")) {
-      cur.warning = `Last fetch failed (${new Date().toISOString()}): ${msg} — showing data from ${cur.fetchedAt ?? "unknown time"}.`;
+    if (cur.source.startsWith("live") && cur.fetchedAt) {
+      cur.warning = `Last fetch failed (${new Date().toISOString()}): ${msg} — showing data from ${cur.fetchedAt}.`;
       return cur;
     }
-    const ds = makeDemoDataset();
-    ds.warning = `Live fetch failed — showing demo data. Reason: ${msg}`;
+    const ds = emptyDataset(`Live fetch failed before any data loaded: ${msg}`);
     setDataset(ds);
     return ds;
   }

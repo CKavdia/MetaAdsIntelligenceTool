@@ -115,8 +115,9 @@ export interface Kpi {
   netMargin: number;
 }
 
-// Unified dataset both the demo generator and live connectors produce.
-export type DataSource = "demo" | "live" | "live-partial";
+// Unified dataset the live connectors produce. "live-partial" covers the
+// empty placeholder shown before the first successful fetch.
+export type DataSource = "live" | "live-partial";
 
 export interface Dataset {
   source: DataSource;

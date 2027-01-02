@@ -36,7 +36,7 @@ export function Sidebar({ source, warning }: { source?: string; warning?: string
           }
         >
           <span className={"h-1.5 w-1.5 rounded-full " + (live ? "bg-live" : "bg-muted")} />
-          {live ? "Live · Meta + Shopify" : "Demo data"}
+          {live ? "Live · Meta + Shopify" : "Not connected"}
         </span>
       </div>
       {NAV.map(({ href, label, icon: Icon }) => {
@@ -85,7 +85,7 @@ export function Sidebar({ source, warning }: { source?: string; warning?: string
           ? <span className="text-warntext">{warning}</span>
           : live
             ? <>Live connectors active<br />Phase 1 — read-only</>
-            : <>Demo prototype · deterministic engine<br />Phase 0 — no live APIs connected</>}
+            : <>Live connectors not active<br />No data shown until connected</>}
       </div>
     </aside>
   );
